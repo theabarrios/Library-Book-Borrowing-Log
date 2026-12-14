@@ -5,18 +5,9 @@ namespace Database\Factories;
 use App\Models\Book;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends Factory<Book>
- */
-class BookFactory extends Factory
-{
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
-    public function definition(): array
-    {
+class BookFactory extends Factory {
+    
+    public function definition(): array {
         $list = [
             ['Noli Me Tangere', 'Jose Rizal', '9780000000001', 'Fiction'],
             ['A Brief History of Time', 'Stephen Hawking', '9780000000002', 'Science'],

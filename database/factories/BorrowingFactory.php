@@ -5,18 +5,10 @@ namespace Database\Factories;
 use App\Models\Borrowing;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends Factory<Borrowing>
- */
-class BorrowingFactory extends Factory
-{
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
-    public function definition(): array
-    {
+
+class BorrowingFactory extends Factory {
+    
+    public function definition(): array {
             $list = [
                 ['Alice Johnson', '456789123'],
                 ['Bob Brown', '789123456'],

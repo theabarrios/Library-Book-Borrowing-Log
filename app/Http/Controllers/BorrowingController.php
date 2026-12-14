@@ -65,7 +65,7 @@ class BorrowingController extends Controller{
             ->with('success', 'Book borrowed successfully.');
     }
 
-     public function returnBook(Borrowing $borrowing){
+        public function returnBook(Borrowing $borrowing){
         if ($borrowing->returned_at) {
             return back()->with('error', 'This book has already been returned.');
         }
@@ -75,5 +75,4 @@ class BorrowingController extends Controller{
 
         return back()->with('success', 'Book returned successfully.');
     }
-    
 }

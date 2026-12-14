@@ -37,8 +37,8 @@
                 <td>{{ $book->copies_available }}</td>
                 <td>
                     <nav aria-label="Actions for {{ $book->title }}">
-                        <a href="{{ route('books.show', $book) }}">View</a>
-                        <a href="{{ route('books.edit', $book) }}">Edit</a>
+                        <a href="{{ route('books.show', $book) }}" class="btn btn-success btn-sm">View</a>
+                        <a href="{{ route('books.edit', $book) }}" class="btn btn-warning btn-sm">Edit</a>
                         <form action="{{ route('books.destroy', $book) }}" method="POST" class="d-inline"
                               onsubmit="return confirm('Delete this book?')">
                             @csrf @method('DELETE')
