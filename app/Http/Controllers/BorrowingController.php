@@ -64,5 +64,16 @@ class BorrowingController extends Controller{
             ->route('borrowings.index')
             ->with('success', 'Book borrowed successfully.');
     }
+
+     public function returnBook(Borrowing $borrowing){
+        if ($borrowing->returned_at) {
+            return back()->with('error', 'This book has already been returned.');
+        }
+
+        $borrowing->update(['returned_at' => today()]);
+        $borrowing->book->increment('copies_available');
+
+        return back()->with('success', 'Book returned successfully.');
+    }
     
 }
