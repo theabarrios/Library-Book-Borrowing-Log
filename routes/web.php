@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\BorrowingController;
 
 Route::redirect('/', '/books');
 Route::get('/books', [BookController::class, 'index'])->name('books.index');
@@ -11,3 +12,9 @@ Route::get('/books/{book}/edit', [BookController::class, 'edit'])->name('books.e
 Route::put('/books/{book}', [BookController::class, 'update'])->name('books.update');
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
 Route::delete('/books/{book}', [BookController::class, 'destroy'])->name('books.destroy');
+
+
+Route::get('/borrowings/create', [BorrowingController::class, 'create'])->name('borrowings.create');
+Route::post('/borrowings', [BorrowingController::class, 'store'])->name('borrowings.store');
+Route::patch('/borrowings/{borrowing}/return', [BorrowingController::class, 'returnBook'])->name('borrowings.return');
+Route::get('/borrowings', [BorrowingController::class, 'index'])->name('borrowings.index');
