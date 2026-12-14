@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Book;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class BookController extends Controller
 {
@@ -19,35 +21,38 @@ class BookController extends Controller
         return redirect()->route('books.index')->with('success', 'Book added successfully :).');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
+    public function show(Book $book) {
+        return view('books.show', compact('book'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
+    public function edit(Book $book) {
+        return view('books.edit', compact('book'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
+    public function update(Request $request, Book $book) {
+    $book->update($this->validated($request, $book));
+
+    return redirect()->route('books.index')->with('success', 'Book updated.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Book $book) {
+        if ($book->borrowings()->whereNull('returned_at')->exists()) {
+            return back()->with('error', 'This book still has unreturned borrowings.');
+        }
+
+        $book->delete();
+
+        return redirect()->route('books.index')->with('success', 'Book deleted.');
+    }
+
+    private function validated(Request $request, ?Book $book = null)
     {
-        //
+        return $request->validate([
+            'title' => 'required|string|max:255',
+            'author' => 'required|string|max:255',
+            'isbn' => ['required', 'string', 'max:255', Rule::unique('books', 'isbn')->ignore($book?->id)],
+            'category' => 'required|string|max:255',
+            'copies_available' => 'required|integer|min:0',
+        ]);
     }
 }
