@@ -317,3 +317,17 @@ body > header .nav-link.active { background: var(--blue); color: #fff; box-shado
 main.container { padding-top: 2rem; }
 summary.btn { padding-inline: 1.5rem; border-radius: 999px; box-shadow: 0 6px 16px rgb(0 113 227 / .25); }
 @media (max-width: 26rem) { body > header .nav-link { padding-inline: .625rem; font-size: .875rem; } }
+body { overflow-wrap: break-word; }
+.container { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+@media (min-width: 40rem) { .container { padding-left: max(1.5rem, env(safe-area-inset-left)); padding-right: max(1.5rem, env(safe-area-inset-right)); } }
+@media (max-width: 26rem) {
+    body > header .navbar-nav { width: auto; margin-inline: .5rem; max-width: none; padding-inline: .25rem; }
+    body > header .navbar-nav li { flex: 1 1 auto; }
+    body > header .nav-link { padding-inline: .25rem; text-align: center; font-size: .8125rem; }
+}
+@media (max-height: 30rem) { body > header { position: static; } }
+@media (pointer: coarse) {
+    html { font-size: 16px; }
+    .btn-sm, nav[aria-label^="Filter"] .btn, body > header .nav-link { min-height: 2.5rem; display: inline-flex; align-items: center; justify-content: center; }
+    body > header .nav-link { width: 100%; }
+}
