@@ -58,10 +58,10 @@ then open a browser and enter: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 ## Screenshots of Each Main Page
 
 ### 1. Books page
-![alt text](image.png)
+![alt text](booksPage.png)
 
 ### 2. Borrow Form
-![alt text](image-1.png)
+![alt text](borrowBook.png)
 
 ### 3. Borrowings page 
-![alt text](image-2.png)
+![alt text](borrowingLog.png)
