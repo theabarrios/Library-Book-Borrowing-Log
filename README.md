@@ -2,7 +2,7 @@
 TITLE: LIBRARY-BOOK BORROWING-LOG
 ```
 
-**DEVELOPER: THEA PEARL L. BARRIOS, CRYSTAL BEA B. SEVILLA, PRINCE DANIEL L. MORAN**
+**GROUP MEMBERS: THEA PEARL L. BARRIOS, CRYSTAL BEA B. SEVILLA, PRINCE DANIEL L. MORAN**
 
 ## SETUP INSTRUCTION
 
@@ -57,4 +57,11 @@ then open a browser and enter: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
 ## Screenshots of Each Main Page
 
-### 1. 
+### 1. Books page
+![alt text](image.png)
+
+### 2. Borrow Form
+![alt text](image-1.png)
+
+### 3. Borrowings page 
+![alt text](image-2.png)
